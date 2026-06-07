@@ -1,0 +1,168 @@
+╔══════════════════════════════════════════════════════════════╗
+║         WALKWISE API — COMPLETE BEGINNER SETUP GUIDE        ║
+║              Read this top to bottom. Do each step.         ║
+╚══════════════════════════════════════════════════════════════╝
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ BEFORE YOU START — FILES YOU NEED IN ONE FOLDER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Create a folder on your Desktop called:  walkwise-api
+
+Put these files inside it:
+  ✅ main.py                      ← download from Claude
+  ✅ requirements.txt             ← download from Claude
+  ✅ test_api.py                  ← download from Claude
+  ✅ walkwise_hybrid_model.pkl    ← your trained model
+  ✅ walkwise_scaler.pkl          ← your scaler
+  ✅ le_foot.pkl                  ← your encoder
+  ✅ le_target.pkl                ← your encoder
+  ✅ feature_cols.pkl             ← your feature list
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ STEP 1 — INSTALL PYTHON (skip if already installed)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Go to:  https://www.python.org/downloads/
+2. Click the big yellow "Download Python 3.x.x" button
+3. Run the installer
+4. ⚠️  VERY IMPORTANT: Check the box that says
+   "Add Python to PATH" at the bottom before clicking Install
+5. Click "Install Now"
+6. Wait for it to finish
+
+To check Python is installed:
+  → Open Command Prompt (search "cmd" in Start menu)
+  → Type:  python --version
+  → You should see:  Python 3.x.x
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ STEP 2 — OPEN COMMAND PROMPT IN YOUR FOLDER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Option A (easiest):
+  1. Open your walkwise-api folder in File Explorer
+  2. Click the address bar at the top (shows the folder path)
+  3. Type:  cmd
+  4. Press Enter
+  → Command Prompt opens directly in your folder!
+
+Option B:
+  1. Open Command Prompt normally
+  2. Type:  cd Desktop\walkwise-api
+  3. Press Enter
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ STEP 3 — INSTALL ALL LIBRARIES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+In Command Prompt, type this and press Enter:
+
+  pip install -r requirements.txt
+
+This installs FastAPI and everything else automatically.
+It will take 2-5 minutes. You will see lots of text scrolling.
+When it stops and you see the blinking cursor again = done!
+
+If you see "ERROR" in red:
+  → Try:  pip install -r requirements.txt --user
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ STEP 4 — START YOUR API SERVER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+In the SAME Command Prompt, type this and press Enter:
+
+  uvicorn main:app --reload --host 0.0.0.0 --port 8000
+
+You will see:
+  ✅ Model loaded! API is ready.
+  INFO:     Uvicorn running on http://0.0.0.0:8000
+
+⚠️  KEEP THIS WINDOW OPEN. If you close it, the server stops.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ STEP 5 — SEE YOUR API IN THE BROWSER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Open Google Chrome or any browser and go to:
+
+  http://localhost:8000
+  → You see: "WalkWise Posture API is running!"
+
+  http://localhost:8000/docs
+  → You see: A beautiful interactive page to test your model!
+  → Click "POST /predict" → Click "Try it out" → Click "Execute"
+  → Your model predicts right there in the browser!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ STEP 6 — TEST WITH THE TEST SCRIPT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Open a SECOND Command Prompt window (keep the first one open!)
+Navigate to your folder again, then type:
+
+  python test_api.py
+
+You will see:
+  ✅ Server is alive!
+  [Test 2] Normal posture → ✅ Correct Posture  94.3%
+  [Test 3] Flat foot data → 🚨 Flat Foot Detected  91.7%
+
+If both tests pass = your API is working perfectly!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ STEP 7 — MAKE IT AVAILABLE ON THE INTERNET (for demo)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Using Ngrok (free, fastest for demo day):
+
+  A. Go to:  https://ngrok.com
+  B. Click "Sign Up" → create free account
+  C. Download Ngrok for Windows → unzip it
+  D. Put ngrok.exe in your walkwise-api folder
+  E. In a NEW Command Prompt in that folder, type:
+       ngrok http 8000
+  F. You will see a URL like:
+       https://abc123.ngrok-free.app
+  G. Share THIS URL with your teacher!
+     They can open it from anywhere in the world.
+
+Your full prediction URL for testing will be:
+  https://abc123.ngrok-free.app/docs
+  https://abc123.ngrok-free.app/predict
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ COMMON ERRORS AND FIXES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+❌ "uvicorn is not recognized"
+   Fix: pip install uvicorn  then try again
+
+❌ "No module named fastapi"
+   Fix: pip install fastapi
+
+❌ "FileNotFoundError: walkwise_hybrid_model.pkl"
+   Fix: Make sure ALL .pkl files are in the SAME folder as main.py
+
+❌ "Address already in use"
+   Fix: Change port number → uvicorn main:app --port 8001
+
+❌ "pip is not recognized"
+   Fix: You forgot to check "Add Python to PATH" during install
+   Solution: Uninstall Python, reinstall with that box checked
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ WHAT TO SHOW YOUR TEACHER ON DEMO DAY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Open http://localhost:8000/docs in browser
+2. Click "POST /predict"
+3. Click "Try it out"
+4. It shows a text box with sample data
+5. Change force_imbalance to 185 (flat foot value)
+6. Click Execute → shows "Flat Foot Detected"
+7. Change force_imbalance to 442 (normal value)
+8. Click Execute → shows "Correct Posture"
+
+This is live, real-time prediction from your trained ML model!
